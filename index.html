@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Next Gen — Luxury Interior Walkthrough</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --card: #1e232d;
+      --text: #f3f5f8;
+      --muted: #a4adbc;
+      --gold: #d4af37;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--panel); padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
+    .brand { font-size: 12px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+    h1 { font-size: 22px; margin-top: 4px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; }
+    .tab.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .viewer { background: var(--panel); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .viewer img { width: 100%; height: 420px; object-fit: cover; display: block; background: #12141a; }
+    .caption { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .panel { background: var(--panel); border-radius: 14px; padding: 16px; border: 1px solid var(--border); display: grid; gap: 14px; }
+    .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .size-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; text-align: left; }
+    .size-btn.active { border-color: var(--gold); outline: 1px solid var(--gold); }
+    .price-box { background: var(--card); padding: 14px; border-radius: 12px; border: 1px solid var(--border); }
+    .price-big { font-size: 24px; font-weight: 700; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .emi-box { background: #131720; padding: 14px; border-radius: 12px; border: 1px solid rgba(212,175,55,0.35); display: grid; gap: 6px; }
+    .emi-val { font-size: 22px; font-weight: 700; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">The Next Gen • Luxury Residences</div>
+        <h1>Interior Walkthrough (4 Views)</h1>
+      </div>
+      <div class="tabs" id="roomTabs"></div>
+    </div>
+
+    <div class="grid">
+      <div class="viewer">
+        <img id="roomImg" src="./living-high.jpg" alt="Interior view" />
+        <div class="caption">
+          <div>
+            <strong id="roomTitle">Living Room</strong>
+            <div class="muted" id="roomDesc">Italian marble flooring, warm cove lighting & floor-to-ceiling glass.</div>
+          </div>
+          <div class="muted" id="roomFile">living-high.jpg</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div>
+          <div class="muted" style="margin-bottom:8px;">घराचा साइज निवडा (Size-wise किंमत)</div>
+          <div class="sizes" id="sizeBtns"></div>
+        </div>
+
+        <div class="price-box">
+          <div class="muted" id="sizeMeta">2 BHK • 1,150 sq.ft. • ₹10,500 / sq.ft.</div>
+          <div class="price-big" id="totalPrice">₹1,20,75,000</div>
+        </div>
+
+        <div class="row2">
+          <label>
+            Down Payment: <span id="dpLabel">20%</span>
+            <input id="dpRange" type="range" min="10" max="60" step="5" value="20" />
+          </label>
+          <label>
+            व्याजदर (p.a.): <span id="rateLabel">8.5%</span>
+            <input id="rateRange" type="range" min="7.5" max="11" step="0.1" value="8.5" />
+          </label>
+        </div>
+
+        <label>
+          Loan कालावधी: <span id="yrsLabel">20 वर्षं</span>
+          <input id="yrsRange" type="range" min="5" max="30" step="1" value="20" />
+        </label>
+
+        <div class="emi-box">
+          <div class="muted">Home Loan Available • अंदाजे Monthly EMI</div>
+          <div class="emi-val" id="emiVal">₹0 / महिना</div>
+          <div class="muted" id="loanBreakdown">Loan Amount: ₹0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rooms = [
+      { key: 'living', name: 'Living Room', file: './living-high.jpg', desc: 'Italian marble flooring, warm cove lighting & luxury sofa lounge.' },
+      { key: 'bedroom', name: 'Master Bedroom', file: './bedroom-high.jpg', desc: 'Acoustic wood panels, king bed suite & ambient chandelier.' },
+      { key: 'kitchen', name: 'Modular Kitchen', file: './kitchen-high.jpg', desc: 'Quartz island counter, built-in appliances & matte cabinetry.' },
+      { key: 'balcony', name: 'Sky Balcony', file: './balcony-high.jpg', desc: 'Private deck seating, planters & panoramic city skyline view.' }
+    ];
+
+    const sizes = [
+      { id: '2bhk', label: '2 BHK', sqft: 1150, rate: 10500 },
+      { id: '3bhk', label: '3 BHK', sqft: 1680, rate: 11200 },
+      { id: 'pent', label: '4 BHK Luxury', sqft: 2450, rate: 12500 }
+    ];
+
+    let activeRoom = rooms[0];
+    let activeSize = sizes[0];
+
+    const fmtINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+    function renderTabs() {
+      const box = document.getElementById('roomTabs');
+      box.innerHTML = '';
+      rooms.forEach((r) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (r.key === activeRoom.key ? ' active' : '');
+        btn.textContent = r.name;
+        btn.onclick = () => {
+          activeRoom = r;
+          document.getElementById('roomImg').src = r.file;
+          document.getElementById('roomTitle').textContent = r.name;
+          document.getElementById('roomDesc').textContent = r.desc;
+          document.getElementById('roomFile').textContent = r.file.replace('./', '');
+          renderTabs();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderSizes() {
+      const box = document.getElementById('sizeBtns');
+      box.innerHTML = '';
+      sizes.forEach((s) => {
+        const btn = document.createElement('button');
+        btn.className = 'size-btn' + (s.id === activeSize.id ? ' active' : '');
+        btn.innerHTML = `<strong>${s.label}</strong><div class="muted">${s.sqft.toLocaleString('en-IN')} sq.ft.</div>`;
+        btn.onclick = () => { activeSize = s; renderSizes(); calc(); };
+        box.appendChild(btn);
+      });
+    }
+
+    function calc() {
+      const dpPct = Number(document.getElementById('dpRange').value);
+      const rate = Number(document.getElementById('rateRange').value);
+      const yrs = Number(document.getElementById('yrsRange').value);
+
+      document.getElementById('dpLabel').textContent = dpPct + '%';
+      document.getElementById('rateLabel').textContent = rate.toFixed(1) + '%';
+      document.getElementById('yrsLabel').textContent = yrs + ' वर्षं';
+
+      const total = activeSize.sqft * activeSize.rate;
+      const loan = total * (1 - dpPct / 100);
+      const r = rate / 12 / 100;
+      const n = yrs * 12;
+      const emi = (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+      document.getElementById('sizeMeta').textContent =
+        `${activeSize.label} • ${activeSize.sqft.toLocaleString('en-IN')} sq.ft. • ${fmtINR(activeSize.rate)} / sq.ft.`;
+      document.getElementById('totalPrice').textContent = fmtINR(total);
+      document.getElementById('emiVal').textContent = `${fmtINR(emi)} / महिना`;
+      document.getElementById('loanBreakdown').textContent =
+        `Down Payment: ${fmtINR(total - loan)} • Loan: ${fmtINR(loan)}`;
+    }
+
+    ['dpRange', 'rateRange', 'yrsRange'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+
+    renderTabs();
+    renderSizes();
+    calc();
+  </script>
+</body>
+</html>
